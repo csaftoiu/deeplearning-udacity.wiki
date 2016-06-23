@@ -1,6 +1,6 @@
 # Gradient Descent
 
-How to optimize to minimize a [[Loss|Supervised Classification#loss]] function? Here you take the derivative with respect to each weight, and follow the path to the smallest one. Simple enough!
+How to optimize to minimize a [[loss|Supervised Classification#loss]] function? Here you take the derivative with respect to each weight, and follow the path to the smallest one. Simple enough!
 
 ## Weight Initialization - Simple Method
 
