@@ -25,7 +25,7 @@ If you have three classes, `a`, `b`, or `c`, represented in that order in the ve
 
 ### Score --> Probability
 
-Scores are turned into probabilities using the [**softmax**](https://en.wikipedia.org/wiki/Softmax_function) or **normalized exponential** function, which is:
+Scores are turned into probabilities using the **[softmax](https://en.wikipedia.org/wiki/Softmax_function)** or **normalized exponential** function, which is:
 
     import numpy as np
     def softmax(e): 
@@ -85,4 +85,4 @@ Now instead of solving a machine learning problem, we just have to solve a numer
 
 ### Gradient Descent
 
-One way to solve this is [[**Gradient Descent**]].
+One way to solve this is **[[Gradient Descent]]**.
