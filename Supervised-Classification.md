@@ -85,8 +85,4 @@ Now instead of solving a machine learning problem, we just have to solve a numer
 
 ### Gradient Descent
 
-One way to solve this is **gradient descent**. Here you take the derivative with respect to each weight, and follow the path to the smallest one. Simple enough!
-
-#### Local Minima
-
-This will hit local minima though. Not sure how to go about that - **simulated annealing** perhaps? Just run multiple times?
+One way to solve this is [[**Gradient Descent**]].
