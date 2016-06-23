@@ -23,7 +23,7 @@ If you have three classes, `a`, `b`, or `c`, represented in that order in the ve
 * `W` is a matrix of the **weight**. This is trained.
 * `b` is a vector of the **bias**. This is also trained.
 
-## Score --> Probability
+### Score --> Probability
 
 Scores are turned into probabilities using the [**softmax**](https://en.wikipedia.org/wiki/Softmax_function) or **normalized exponential** function, which is:
 
@@ -35,6 +35,10 @@ That is, it's the exponent of each value divided by the sum of the exponents of 
 
 It's a way to normalize it, but it's better than regular/cartesian normalization because of (???) - scaling maybe?
 
+### Classifying
+
+The classifier can now tell us the probability that any given input is in each of the classes.
+
 ### Scaling
 
 * If scores are multiplied by the same constant, then they all go to 0 or 1. This is because adding 1 to each exponent would keep the ratio the same, but multiplying it affects the larger exponents more, so the one which already is larger takes up more and more of the pie.
@@ -42,7 +46,9 @@ It's a way to normalize it, but it's better than regular/cartesian normalization
 
 So to become more confident, you multiply each by the same value. To become less confident, you divide each by the same value.
 
-## Distance - Evaluating the Classifier
+## Evaluating the Classifier
+
+### Distance
 
 How to tell how well the classifier did? We use something called **cross-entropy**.
 
@@ -65,8 +71,22 @@ Note that the former component must never have zeroes in it since we're taking a
 
 We want to *minimize* this distance.
 
-## Loss - Evaluating the Classifier
+### Loss
 
 The **loss** is the average cross-entropy of the entire training set. It represents how well our classifier did on all the training data.
 
 We want to *minimize* the loss.
+
+## Minimizing the Loss
+
+Imagine the loss as a function of two weights. We want to find the weights which minimize the loss.
+
+Now instead of solving a machine learning problem, we just have to solve a numerical optimization problem.
+
+### Gradient Descent
+
+One way to solve this is **gradient descent**. Here you take the derivative with respect to each weight, and follow the path to the smallest one. Simple enough!
+
+#### Local Minima
+
+This will hit local minima though. Not sure how to go about that - **simulated annealing** perhaps? Just run multiple times?
