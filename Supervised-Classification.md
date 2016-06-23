@@ -19,9 +19,13 @@ If you have three classes, `a`, `b`, or `c`, represented in that order in the ve
 
 ## Scoring
 
-* `Y` is the score, or "logit", calculated by `W*X + b`
-* `W` is a matrix of the **weight**. This is trained.
-* `b` is a vector of the **bias**. This is also trained.
+Scoring is done by the formula:
+
+    Y = W*X + b
+
+* `Y` is the score, or "logit"
+* `W` is a matrix of the **weight**. This is **trained**.
+* `b` is a vector of the **bias**. This is also **trained**.
 
 ### Score --> Probability
 
