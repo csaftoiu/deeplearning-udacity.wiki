@@ -4,6 +4,11 @@
 
 ## Overview
 
+### Calculating Gradient is Slow
+
+It takes about three times longer to calculate the gradient/derivative than it does to calculate the
+loss function. And with a huge loss function, this is very slow.
+
 ### Faster Steps
 
 What you do is you only evaluate the loss function on a tiny subset of the data. This is way faster.
