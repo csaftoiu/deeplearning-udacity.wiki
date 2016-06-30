@@ -52,10 +52,22 @@ Thus now we have `(input_size + 1) * num_relus + (num_relus + 1) * output_size` 
 
 And it's still almost entirely linear!
 
+## Derivative of the Network
 
+We'll be using [[Stochastic Gradient Descent]] to train this network. To do this, we need to compute the partial derivatives of the loss function with respect to all the parameters. Then we step each parameter in the opposite direction of its partial derivative.
 
+How do we compute the partial derivative of, say, the ReLU in the middle, or the second matrix multiply? The chain rule.
 
+### Chain Rule
 
+As above, the network is really a series of function feeding into each other. How to derive a series of functions? Well, we all know from basic calculus that:
 
+* `[g(f(x))]'` = `g'(f(x)) * f'(x)` 
 
+That is, the derivative of a function composition is the derivative of the outer function applied to the original inner function, all times the derivative of the inner function. Intuitively, it's how much the outer function is changing at a given spot of the inner function, multiplied by how much the inner function is changing at that point.
 
+So all we need to compute is the following derivative: `[loss(softmax(add_b_2(times_W_2(ReLU(add_b_1(times_W_1(X)))))))]'`.
+
+Composing multiple functions looks like this: `[h(INNER(x))]'` -> `h'(INNER(X)) * INNER'(X)` -> `h'(g(f(x))) * [g(f(x))]'` --> `h'(g(f(x))) * g'(f(x)) * f'(x)`. So all you need to be able to do is compute the derivative of each function, which is really simple because we only have really simple functions.
+
+Representing everything as a chain of steps like this, is exactly how the deep learning frameworks are designed, so they handle all the math for you.
