@@ -1,4 +1,4 @@
-# Supervised Classification
+# Supervised Linear Classification
 
 ## Training Data
 
@@ -90,3 +90,32 @@ Now instead of solving a machine learning problem, we just have to solve a numer
 ### Gradient Descent
 
 One way to solve this is **[[Gradient Descent]]**.
+
+# Limitations
+
+## Limited Parameters
+
+with `Y = W*X + b`, you have your input size (e.g. a 28x28 image = 784), your output size (e.g. 10 classes = 10), and so your bias `b` is an `(output_size, 1)`-size matrix, `X` is size `(input_size, 1)`-size matrix, and `W` is an `(input_size, output_size)` matrix.
+
+So the number of parameters you have is `input_size * output_size + output_size`. 
+
+For a classifier of 28x28 images with 10 classes, you thus only have 7850 parameters to tune, which which may not be sufficient when you want to be accurate on hundreds of thousands of images. 
+
+## Linear!
+
+The linear model is, of course, linear! This means you can't model non-linear relations between inputs. E.g. if one input is related multiplicatively to another input, you won't be able to get a good result with a linear model.
+
+# Benefits
+
+## Speed
+
+Linear models are really, really fast. Matrix multiplication is exactly what GPUs are good at.
+
+## Stability
+
+For a small change in input, you only have a small change in output.
+
+## Simple Derivatives
+
+The derivatives of linear functions are constants. Super-easy to compute and work with.
+
