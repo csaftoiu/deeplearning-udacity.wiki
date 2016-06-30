@@ -66,8 +66,32 @@ As above, the network is really a series of function feeding into each other. Ho
 
 That is, the derivative of a function composition is the derivative of the outer function applied to the original inner function, all times the derivative of the inner function. Intuitively, it's how much the outer function is changing at a given spot of the inner function, multiplied by how much the inner function is changing at that point.
 
-So all we need to compute is the following derivative: `[loss(softmax(add_b_2(times_W_2(ReLU(add_b_1(times_W_1(X)))))))]'`.
+So all we need to compute is the following derivative: `[(add_b_2(times_W_2(ReLU(add_b_1(times_W_1(X)))))]'`.
 
 Composing multiple functions looks like this: `[h(INNER(x))]'` -> `h'(INNER(X)) * INNER'(X)` -> `h'(g(f(x))) * [g(f(x))]'` --> `h'(g(f(x))) * g'(f(x)) * f'(x)`. So all you need to be able to do is compute the derivative of each function, which is really simple because we only have really simple functions.
 
+#### Well-suited for Frameworks
+
 Representing everything as a chain of steps like this, is exactly how the deep learning frameworks are designed, so they handle all the math for you.
+
+### Back-Propagation
+
+Say we have a three-function network:
+
+* `X --> f --> g --> h == Y`
+
+That is, `Y = h(g(f(X)))`. Representing each box as the total chain of operations needed to get to that point, we have:
+
+* `X --> f(X) --> g(f(X)) --> h(g(f(X))) == Y`
+
+The derivative of `Y'`, as we saw, is `h'(g(f(X))) * g'(f(X)) * f'(X)`. If you look at each multiplicand, you'll see that there is a *ton of data reuse*! For example, we computed `g(f(X))` to get `Y`, and now we plug this into the derivative of just the function `h` in isolation, to get that component. 
+
+There is some mechanism which starts from the end and goes backwards to compute the partial derivatives. I don't understand it fully, but it has something to do with the above.
+
+#### Forward Propagation
+
+The step from the input to the output is often called **forward propagation**.
+
+#### 2x Time and Memory
+
+Each step of back-prop takes roughly twice the memory and twice the compute as its corresponding step in the forward propagation. This is helpful to keep in mind when fitting your model in memory.
