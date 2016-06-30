@@ -1,5 +1,7 @@
 * Classification
   * [[Supervised Linear Classification|Supervised Classification]]
-* Optimization
+* Learning
+  * [[Training Sets]]
   * [[Gradient Descent]]
+  * [[Stochastic Gradient Descent]]
 * [[Numerical Stability]]
