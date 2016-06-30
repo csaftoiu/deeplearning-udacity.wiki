@@ -1,6 +1,6 @@
 * Classification
-  * [[Supervised Linear Classification|Supervised Classification]]
-* Learning
+  * [[Supervised Linear Classification]]
+* Learning/Optimizing
   * [[Training Sets]]
   * [[Gradient Descent]]
   * [[Stochastic Gradient Descent]]
