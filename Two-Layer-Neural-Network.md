@@ -98,4 +98,42 @@ Each step of back-prop takes roughly twice the memory and twice the compute as i
 
 ## Implementation 
 
+### Code
+
 See [`main-assignment2.py`](https://github.com/csaftoiu/deeplearning-udacity/blob/master/assignments/main-assignment2.py).
+
+### Tensorflow Graphs
+
+#### Outline
+
+![image](https://cloud.githubusercontent.com/assets/43113/16537268/152eae60-3fb3-11e6-9975-8b8ce8d9ab97.png)
+
+#### Parameters
+
+The `parameters` are the two matrices and two biases:
+
+![image](https://cloud.githubusercontent.com/assets/43113/16537253/bdd360fc-3fb2-11e6-8844-6246c227ff10.png)
+
+#### Training Pipeline
+
+The `training_pipline` is the two linear transforms with the relus stuck between them (flow is from bottom to top):
+
+![image](https://cloud.githubusercontent.com/assets/43113/16537256/c9aed280-3fb2-11e6-8971-e8b72952a859.png)
+
+The `linear1` and `linear2` are just matrix multiply and the bias add, while the relu is just the relu:
+
+![image](https://cloud.githubusercontent.com/assets/43113/16537203/d66f3484-3fb1-11e6-84a4-4e2e2f033301.png) ![image](https://cloud.githubusercontent.com/assets/43113/16537204/da52f3e2-3fb1-11e6-9c04-e209597213de.png)
+
+#### Loss & Optimizer
+
+The `training_pipeline` output sticks into the `loss` function, which then feeds into the `optimizer` and they go back and forth.
+
+The optimizer contains a backwards version of the `training_pipeline`. There's the back propagation!
+
+![image](https://cloud.githubusercontent.com/assets/43113/16537279/6fa1fd16-3fb3-11e6-9174-3dd510de79f3.png)
+
+#### Global Step & Learning Rate
+
+The `global_step` feeds into the `learning_rate`, and is updated on each step by the `optimizer`.
+
+
