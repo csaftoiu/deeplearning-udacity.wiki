@@ -95,3 +95,7 @@ The step from the input to the output is often called **forward propagation**.
 #### 2x Time and Memory
 
 Each step of back-prop takes roughly twice the memory and twice the compute as its corresponding step in the forward propagation. This is helpful to keep in mind when fitting your model in memory.
+
+## Implementation 
+
+See [`main-assignment2.py`](https://github.com/csaftoiu/deeplearning-udacity/blob/master/assignments/main-assignment2.py).
