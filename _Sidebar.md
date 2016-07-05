@@ -5,4 +5,5 @@
   * [[Training Sets]]
   * [[Gradient Descent]]
   * [[Stochastic Gradient Descent]]
+  * [[Parameters]]
 * [[Numerical Stability]]
