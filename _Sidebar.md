@@ -6,4 +6,5 @@
   * [[Gradient Descent]]
   * [[Stochastic Gradient Descent]]
   * [[Parameters]]
+  * [[Regularization]]
 * [[Numerical Stability]]
