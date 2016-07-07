@@ -8,6 +8,6 @@
     * [[Stochastic Gradient Descent]]
     * [[Parameters]]
     * [[Regularization]]
-* Computer Visiion
+* Computer Vision
   * [[SIFT]]
 * [[Numerical Stability]]
